@@ -1,0 +1,17 @@
+{
+  "name": "et",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @et/backend\" \"npm run dev -w @et/frontend\"",
+    "build": "npm run build -w @et/shared && npm run build -w @et/backend && npm run build -w @et/frontend",
+    "test": "npm run build -w @et/shared && npm run test -w @et/backend && npm run test -w @et/shared"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
